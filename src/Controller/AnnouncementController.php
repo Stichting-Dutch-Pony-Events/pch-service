@@ -37,6 +37,7 @@ class AnnouncementController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Announcements')]
+    #[OA\Get(summary: 'Get the ten most recent announcements')]
     public function lastTen(): Response
     {
         return $this->json(
@@ -74,6 +75,7 @@ class AnnouncementController extends AbstractController
     )]
     #[OA\Tag(name: 'Announcements')]
     #[IsGranted(AnnouncementVoter::CREATE_ANNOUNCEMENT)]
+    #[OA\Post(summary: 'Create an announcement')]
     public function createAnnouncement(
         #[MapRequestPayload] AnnouncementRequest $announcementRequest
     ): Response {

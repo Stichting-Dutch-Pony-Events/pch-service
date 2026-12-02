@@ -43,6 +43,7 @@ class TimetableLocationController extends AbstractController
     )]
     #[IsGranted(TimetableLocationVoter::VIEW_LOCATION, subject: 'locationType')]
     #[OA\Tag(name: 'Timetable')]
+    #[OA\Get(summary: 'List timetable locations by type')]
     public function listTimetableLocations(TimetableLocationType $locationType): Response
     {
         return $this->json(
@@ -76,7 +77,7 @@ class TimetableLocationController extends AbstractController
         description: 'Timetable Day Not Found',
         content: new OA\JsonContent(
             ref: new Model(
-                type: EntityNotFoundException::class
+                type: PublicExceptionResponse::class
             )
         )
     )]
@@ -91,6 +92,7 @@ class TimetableLocationController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableLocationVoter::CREATE_LOCATION)]
+    #[OA\Post(summary: 'Create a timetable location')]
     public function createTimetableLocation(
         #[MapRequestPayload] TimetableLocationRequest $timetableLocationRequest
     ): Response {
@@ -132,6 +134,7 @@ class TimetableLocationController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableLocationVoter::EDIT_LOCATION, subject: 'timetableLocation')]
+    #[OA\Put(summary: 'Update a timetable location')]
     public function updateTimetableLocation(
         #[MapEntity(id: 'timetableLocation')] TimetableLocation $timetableLocation,
         #[MapRequestPayload] TimetableLocationRequest           $timetableLocationRequest,
@@ -171,6 +174,7 @@ class TimetableLocationController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableLocationVoter::CREATE_LOCATION)]
+    #[OA\Patch(summary: 'Change the order of the timetable locations')]
     public function changeOrder(
         #[MapRequestPayload] ChangeOrderRequest $changeOrderRequest
     ): Response {
@@ -194,6 +198,7 @@ class TimetableLocationController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableLocationVoter::DELETE_LOCATION, subject: 'timetableLocation')]
+    #[OA\Delete(summary: 'Delete a timetable location')]
     public function deleteTimetableLocation(
         #[MapEntity(id: 'timetableLocation')] TimetableLocation $timetableLocation,
     ): Response {

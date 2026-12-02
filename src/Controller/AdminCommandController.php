@@ -33,6 +33,7 @@ class AdminCommandController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Admin')]
+    #[OA\Post(summary: 'Run an admin command')]
     public function runAdminCommand(
         #[MapRequestPayload] AdminCommandRequest $request
     ): Response {

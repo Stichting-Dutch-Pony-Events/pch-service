@@ -25,6 +25,7 @@ class TimetableController extends AbstractController
                  )
         )
     )]
+    #[OA\Get(summary: 'Get the public timetable', security: [])]
     #[OA\Tag(name: 'Timetable')]
     public function getPublicTimetable(): Response
     {

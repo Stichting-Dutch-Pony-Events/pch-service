@@ -39,6 +39,7 @@ class TeamController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Team')]
+    #[OA\Get(summary: 'List all teams')]
     public function all(): Response
     {
         return $this->json(
@@ -76,6 +77,7 @@ class TeamController extends AbstractController
     )]
     #[OA\Tag(name: 'Team')]
     #[IsGranted(TeamVoter::CREATE_TEAM)]
+    #[OA\Post(summary: 'Create a team')]
     public function createTeam(
         #[MapRequestPayload] TeamRequest $teamRequest
     ): Response {
@@ -117,6 +119,7 @@ class TeamController extends AbstractController
     )]
     #[OA\Tag(name: 'Team')]
     #[IsGranted(TeamVoter::EDIT_TEAM, subject: 'team')]
+    #[OA\Put(summary: 'Update a team')]
     public function updateTeam(
         #[MapEntity(id: 'team')] Team    $team,
         #[MapRequestPayload] TeamRequest $teamRequest

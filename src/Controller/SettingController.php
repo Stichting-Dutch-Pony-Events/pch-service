@@ -36,6 +36,7 @@ class SettingController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Setting')]
+    #[OA\Get(summary: 'List all settings')]
     public function all(): Response
     {
         return $this->json(Mapper::mapMany($this->settingRepository->findAll(), SettingView::class), Response::HTTP_OK);
@@ -61,6 +62,7 @@ class SettingController extends AbstractController
     )]
     #[OA\Tag(name: 'Setting')]
     #[IsGranted(SettingVoter::EDIT_SETTINGS)]
+    #[OA\Put(summary: 'Set a setting')]
     public function updateSetting(
         #[MapRequestPayload] SettingRequest $settingRequest,
     ): Response {

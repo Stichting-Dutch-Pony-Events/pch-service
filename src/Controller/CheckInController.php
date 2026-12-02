@@ -54,6 +54,7 @@ class CheckInController extends AbstractController
     )]
     #[OA\Tag(name: 'Check-In')]
     #[IsGranted(CheckInVoter::CHECK_IN)]
+    #[OA\Post(summary: 'Check in an attendee')]
     public function checkIn(
         #[MapRequestPayload] CheckInRequest $checkInRequest,
     ): Response {

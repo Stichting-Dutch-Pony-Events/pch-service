@@ -40,6 +40,7 @@ class QuizQuestionController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Character Quiz')]
+    #[OA\Get(summary: 'List all character quiz questions')]
     public function all(): Response
     {
         return $this->json(
@@ -58,6 +59,7 @@ class QuizQuestionController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Character Quiz')]
+    #[OA\Get(summary: 'Get a character quiz question')]
     public function getQuizQuestion(
         #[MapEntity(id: 'question')] QuizQuestion $quizQuestion
     ): Response {
@@ -96,6 +98,7 @@ class QuizQuestionController extends AbstractController
     )]
     #[OA\Tag(name: 'Character Quiz')]
     #[IsGranted(QuizQuestionVoter::CREATE_QUESTION)]
+    #[OA\Post(summary: 'Create a character quiz question')]
     public function createQuestion(
         #[MapRequestPayload] QuizQuestionRequest $quizQuestionRequest
     ): Response {
@@ -137,6 +140,7 @@ class QuizQuestionController extends AbstractController
     )]
     #[OA\Tag(name: 'Character Quiz')]
     #[IsGranted(QuizQuestionVoter::EDIT_QUESTION, subject: 'question')]
+    #[OA\Put(summary: 'Update a character quiz question')]
     public function updateQuestion(
         #[MapEntity(id: 'question')] QuizQuestion $question,
         #[MapRequestPayload] QuizQuestionRequest  $quizQuestionRequest,
@@ -173,6 +177,7 @@ class QuizQuestionController extends AbstractController
     )]
     #[OA\Tag(name: 'Character Quiz')]
     #[IsGranted(QuizQuestionVoter::EDIT_QUESTION)]
+    #[OA\Patch(summary: 'Change the order of the character quiz questions')]
     public function changeOrder(
         #[MapRequestPayload] ChangeOrderRequest $changeOrderRequest
     ): Response {
@@ -196,6 +201,7 @@ class QuizQuestionController extends AbstractController
     )]
     #[OA\Tag(name: 'Character Quiz')]
     #[IsGranted(QuizQuestionVoter::DELETE_QUESTION, subject: 'question')]
+    #[OA\Delete(summary: 'Delete a character quiz question')]
     public function deleteQuestion(
         #[MapEntity(id: 'question')] QuizQuestion $question,
     ): Response {

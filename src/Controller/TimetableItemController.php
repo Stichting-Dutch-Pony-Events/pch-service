@@ -65,6 +65,7 @@ class TimetableItemController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableItemVoter::VIEW_ITEM, subject: 'locationType')]
+    #[OA\Get(summary: 'List timetable items')]
     public function listTimetableItems(
         #[MapQueryParameter('locationType')] TimetableLocationType $locationType,
         #[MapQueryParameter('timetableDay')] string                $timetableDay
@@ -106,7 +107,7 @@ class TimetableItemController extends AbstractController
         description: 'Relationship Not Found',
         content: new OA\JsonContent(
             ref: new Model(
-                type: EntityNotFoundException::class
+                type: PublicExceptionResponse::class
             )
         )
     )]
@@ -121,6 +122,7 @@ class TimetableItemController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableItemVoter::CREATE_ITEM)]
+    #[OA\Post(summary: 'Create a timetable item')]
     public function createTimetableItem(
         #[MapRequestPayload] TimetableItemRequest $timetableItemRequest
     ): Response {
@@ -162,6 +164,7 @@ class TimetableItemController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableItemVoter::EDIT_ITEM, subject: 'timetableItem')]
+    #[OA\Put(summary: 'Update a timetable item')]
     public function updateTimetableItem(
         #[MapEntity(id: 'timetableItem')] TimetableItem $timetableItem,
         #[MapRequestPayload] TimetableItemRequest       $timetableItemRequest,
@@ -189,6 +192,7 @@ class TimetableItemController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableItemVoter::DELETE_ITEM, subject: 'timetableItem')]
+    #[OA\Delete(summary: 'Delete a timetable item')]
     public function deleteTimetableItem(
         #[MapEntity(id: 'timetableItem')] TimetableItem $timetableItem,
     ): Response {

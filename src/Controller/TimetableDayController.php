@@ -40,6 +40,7 @@ class TimetableDayController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Timetable')]
+    #[OA\Get(summary: 'List all timetable days')]
     public function all(): Response
     {
         return $this->json(
@@ -77,6 +78,7 @@ class TimetableDayController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableDayVoter::CREATE_DAY)]
+    #[OA\Post(summary: 'Create a timetable day')]
     public function createTimetableDay(
         #[MapRequestPayload] TimetableDayRequest $timetableDayRequest
     ): Response {
@@ -118,6 +120,7 @@ class TimetableDayController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableDayVoter::EDIT_DAY, subject: 'timetableDay')]
+    #[OA\Put(summary: 'Update a timetable day')]
     public function updateTimetableDay(
         #[MapEntity(id: 'timetableDay')] TimetableDay $timetableDay,
         #[MapRequestPayload] TimetableDayRequest      $timetableDayRequest,
@@ -154,6 +157,7 @@ class TimetableDayController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableDayVoter::EDIT_DAY)]
+    #[OA\Patch(summary: 'Change the order of the timetable days')]
     public function changeOrder(
         #[MapRequestPayload] ChangeOrderRequest $changeOrderRequest
     ): Response {
@@ -177,6 +181,7 @@ class TimetableDayController extends AbstractController
     )]
     #[OA\Tag(name: 'Timetable')]
     #[IsGranted(TimetableDayVoter::DELETE_DAY, subject: 'timetableDay')]
+    #[OA\Delete(summary: 'Delete a timetable day')]
     public function deleteTimetableDay(
         #[MapEntity(id: 'timetableDay')] TimetableDay $timetableDay,
     ): Response {

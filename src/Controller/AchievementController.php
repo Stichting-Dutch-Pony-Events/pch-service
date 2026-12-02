@@ -42,6 +42,7 @@ class AchievementController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Achievements')]
+    #[OA\Get(summary: 'List all achievements')]
     public function all(): Response
     {
         return $this->json(
@@ -88,6 +89,7 @@ class AchievementController extends AbstractController
     )]
     #[OA\Tag(name: 'Achievements')]
     #[IsGranted(AchievementVoter::AWARD_ACHIEVEMENT)]
+    #[OA\Post(summary: 'Award an achievement to an attendee')]
     public function awardAchievement(
         #[MapEntity(id: 'achievement')] Achievement  $achievement,
         #[MapRequestPayload] AwardAchievementRequest $awardAchievementRequest
@@ -138,6 +140,7 @@ class AchievementController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Achievements')]
+    #[OA\Post(summary: 'Unlock an achievement with an unlock code')]
     public function unlockAchievement(
         #[MapRequestPayload] UnlockAchievementRequest $unlockAchievementRequest,
     ): Response {

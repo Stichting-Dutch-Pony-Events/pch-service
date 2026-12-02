@@ -5,20 +5,8 @@ namespace App\Util\Exceptions\Exception;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Exception;
-use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\Response;
 
-
-#[OA\Schema(
-    schema: "ErrorResponse",
-    description: "Standard error response",
-    properties: [
-        new OA\Property(property: "status", type: "integer", example: 400),
-        new OA\Property(property: "error", type: "string", example: "Bad Request"),
-        new OA\Property(property: "message", type: "string", example: "Entity not persisted")
-    ],
-    type: "object"
-)]
 class PublicException extends Exception implements CustomExceptionInterface
 {
     /** @var Collection<array-key, Parameter> $parameterCollection */

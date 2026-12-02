@@ -34,6 +34,7 @@ class CharacterQuizSubmissionController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Character Quiz')]
+    #[OA\Get(summary: 'Get the last character quiz submission of the current attendee')]
     public function getLastCharacterQuiz(): Response
     {
         $user = $this->getUser();
@@ -71,6 +72,7 @@ class CharacterQuizSubmissionController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Character Quiz')]
+    #[OA\Post(summary: 'Submit the character quiz')]
     public function submitCharacterQuiz(
         #[MapRequestPayload] CharacterQuizSubmissionRequest $characterQuizSubmissionRequest
     ): Response {

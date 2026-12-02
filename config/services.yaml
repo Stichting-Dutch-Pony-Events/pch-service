@@ -39,5 +39,10 @@ services:
   App\Security\OidcAuthenticator:
     arguments:
       $issuer: '%env(OIDC_ISSUER)%'
+  App\Util\ApiDoc\AuthErrorResponsesDescriber:
+    tags:
+      # Must run after the route describer (-400) so all operations exist
+      - { name: nelmio_api_doc.describer.default, priority: -500 }
+
   # add more service definitions when explicit configuration is needed
   # please note that last definitions always *replace* previous ones

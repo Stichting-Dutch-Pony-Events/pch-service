@@ -43,6 +43,7 @@ class PrintJobController extends AbstractController
     )]
     #[OA\Tag(name: 'PrintJobs')]
     #[IsGranted(PrintJobVoter::VIEW)]
+    #[OA\Get(summary: 'List pending print jobs')]
     public function getPendingJobs(): Response
     {
         return $this->json(
@@ -71,6 +72,7 @@ class PrintJobController extends AbstractController
     )]
     #[OA\Tag(name: 'PrintJobs')]
     #[IsGranted(PrintJobVoter::CREATE)]
+    #[OA\Post(summary: 'Create a print job for an attendee')]
     public function createPrintJob(
         #[MapRequestPayload] DispatchPrintJobRequest $dispatchPrintJobRequest
     ): Response {
@@ -112,6 +114,7 @@ class PrintJobController extends AbstractController
     )]
     #[OA\Tag(name: 'PrintJobs')]
     #[IsGranted(PrintJobVoter::EDIT, 'printJob')]
+    #[OA\Put(summary: 'Update the status of a print job')]
     public function setPrintJobStatus(
         #[MapEntity(id: 'id')] PrintJob               $printJob,
         #[MapRequestPayload] SetPrintJobStatusRequest $setPrintJobStatusRequest
@@ -128,9 +131,14 @@ class PrintJobController extends AbstractController
     #[OA\Response(
         response: 200,
         description: 'PrintJob Graphic',
+        content: new OA\MediaType(
+            mediaType: 'image/png',
+            schema: new OA\Schema(type: 'string', format: 'binary')
+        )
     )]
     #[OA\Tag(name: 'PrintJobs')]
     #[IsGranted(PrintJobVoter::EDIT, subject: 'printJob')]
+    #[OA\Get(summary: 'Get the graphic of a print job')]
     public function getPrintJobGraphic(
         #[MapEntity(id: 'id')] PrintJob $printJob,
     ) {

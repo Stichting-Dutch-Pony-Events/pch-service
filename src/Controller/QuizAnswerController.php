@@ -39,6 +39,7 @@ class QuizAnswerController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Character Quiz')]
+    #[OA\Get(summary: 'List the answers of a character quiz question')]
     public function getAnswers(
         #[MapEntity(id: 'question')] QuizQuestion $quizQuestion
     ): Response {
@@ -77,6 +78,7 @@ class QuizAnswerController extends AbstractController
     )]
     #[OA\Tag(name: 'Character Quiz')]
     #[IsGranted(QuizAnswerVoter::CREATE_ANSWER)]
+    #[OA\Post(summary: 'Create a character quiz answer')]
     public function createAnswer(
         #[MapEntity(id: 'question')] QuizQuestion $quizQuestion,
         #[MapRequestPayload] QuizAnswerRequest    $quizQuestionRequest
@@ -119,6 +121,7 @@ class QuizAnswerController extends AbstractController
     )]
     #[OA\Tag(name: 'Character Quiz')]
     #[IsGranted(QuizAnswerVoter::EDIT_ANSWER, subject: 'answer')]
+    #[OA\Put(summary: 'Update a character quiz answer')]
     public function updateAnswer(
         #[MapEntity(id: 'question')] QuizQuestion $question,
         #[MapEntity(id: 'answer')] QuizAnswer     $answer,
@@ -156,6 +159,7 @@ class QuizAnswerController extends AbstractController
     )]
     #[OA\Tag(name: 'Character Quiz')]
     #[IsGranted(QuizAnswerVoter::EDIT_ANSWER)]
+    #[OA\Patch(summary: 'Change the order of the answers of a question')]
     public function changeOrder(
         #[MapEntity(id: 'question')] QuizQuestion $question,
         #[MapRequestPayload] ChangeOrderRequest   $changeOrderRequest
@@ -180,6 +184,7 @@ class QuizAnswerController extends AbstractController
     )]
     #[OA\Tag(name: 'Character Quiz')]
     #[IsGranted(QuizAnswerVoter::DELETE_ANSWER, subject: 'answer')]
+    #[OA\Delete(summary: 'Delete a character quiz answer')]
     public function deleteAnswer(
         #[MapEntity(id: 'question')] QuizQuestion $question,
         #[MapEntity(id: 'answer')] QuizAnswer     $answer,

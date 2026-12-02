@@ -36,6 +36,7 @@ class ProductController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Products')]
+    #[OA\Get(summary: 'List all products')]
     public function all(): Response
     {
         return $this->json(

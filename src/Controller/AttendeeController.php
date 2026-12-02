@@ -51,6 +51,7 @@ class AttendeeController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Attendee')]
+    #[OA\Get(summary: 'Get the current attendee')]
     public function me(): Response
     {
         $user = $this->getUser();
@@ -81,6 +82,7 @@ class AttendeeController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Attendee')]
+    #[OA\Get(summary: 'Find an attendee by ID or identifier')]
     public function find(string $identifier): Response
     {
         $attendee = $this->attendeeApplicationService->find($identifier);
@@ -163,6 +165,7 @@ class AttendeeController extends AbstractController
     )]
     #[OA\Tag(name: 'Attendee')]
     #[IsGranted(AttendeeVoter::VIEW)]
+    #[OA\Get(summary: 'Search attendees')]
     public function listAttendees(
         #[MapQueryString] AttendeeSearchRequest $attendeeSearchRequest,
     ): Response {
@@ -174,10 +177,15 @@ class AttendeeController extends AbstractController
 
     #[OA\Response(
         response: 200,
-        description: 'Attendee Image',
+        description: 'Attendee badge image',
+        content: new OA\MediaType(
+            mediaType: 'image/png',
+            schema: new OA\Schema(type: 'string', format: 'binary')
+        )
     )]
     #[OA\Tag(name: 'Attendee')]
     #[IsGranted(AttendeeVoter::VIEW, subject: 'attendee')]
+    #[OA\Get(summary: 'Get the badge image of an attendee')]
     public function getAttendeeImage(
         #[MapEntity(id: 'attendee')] Attendee $attendee,
         #[MapQueryParameter('cache')] bool    $cache = true
@@ -211,6 +219,7 @@ class AttendeeController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Attendee')]
+    #[OA\Put(summary: 'Set the password of the current attendee')]
     public function updatePassword(
         #[MapRequestPayload] SetPasswordRequest $setPasswordRequest,
     ): Response {
@@ -254,6 +263,7 @@ class AttendeeController extends AbstractController
     )]
     #[OA\Tag(name: 'Attendee')]
     #[IsGranted(AttendeeVoter::EDIT, subject: 'attendee')]
+    #[OA\Put(summary: 'Update an attendee')]
     public function updateAttendee(
         #[MapEntity(id: 'attendee')] Attendee $attendee,
         #[MapRequestPayload] AttendeeRequest  $attendeeRequest,
@@ -289,6 +299,7 @@ class AttendeeController extends AbstractController
     )]
     #[OA\Tag(name: 'Attendee')]
     #[IsGranted(AttendeeVoter::EDIT_ROLES, subject: 'attendee')]
+    #[OA\Put(summary: 'Set the roles of an attendee')]
     public function setAttendeeRoles(
         #[MapEntity(id: 'attendee')] Attendee        $attendee,
         #[MapRequestPayload] SetAttendeeRolesRequest $setAttendeeRolesRequest,
@@ -314,6 +325,7 @@ class AttendeeController extends AbstractController
         )
     )]
     #[OA\Tag(name: 'Attendee')]
+    #[OA\Get(summary: 'Get the top ten attendees by points')]
     public function topTen(): Response
     {
         return $this->cache->get(
@@ -335,6 +347,7 @@ class AttendeeController extends AbstractController
     )]
     #[OA\Tag(name: 'Attendee')]
     #[IsGranted(AttendeeVoter::RESET_PASSWORD, subject: 'attendee')]
+    #[OA\Post(summary: 'Reset the password of an attendee')]
     public function resetAttendeePassword(
         #[MapEntity(id: 'attendee')] Attendee $attendee,
     ): Response {

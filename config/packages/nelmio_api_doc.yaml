@@ -1,12 +1,40 @@
 nelmio_api_doc:
   type_info: true
+  models:
+    # The public timetable views share their short class name with the admin views
+    names:
+      - { alias: PublicTimetableDayView, type: App\Application\View\PublicTimetable\TimetableDayView }
+      - { alias: PublicTimetableItemView, type: App\Application\View\PublicTimetable\TimetableItemView }
+      - { alias: PublicTimetableLocationView, type: App\Application\View\PublicTimetable\TimetableLocationView }
   documentation:
     info:
       title: PonyCon Holland Service
-      description: The backend service for the PonyCon Holland app
+      description: |
+        The backend service for the PonyCon Holland app.
+
+        Authenticate with a JWT (`Authorization: Bearer <token>`, obtained from `/api/login_check`)
+        or with an API key (`api-token` header). Endpoints under `/api/public` need no authentication.
+
+        Errors raised by the application are returned as `{"message": "...", "parameters": [{"field": "...", "value": "..."}]}`.
       version: 1.0.0
 
     components:
+      responses:
+        Unauthorized:
+          description: Missing or invalid credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    example: 401
+                  message:
+                    type: string
+                    example: JWT Token not found
+        Forbidden:
+          description: The authenticated user is not allowed to perform this action
       securitySchemes:
         Bearer:
           type: http
@@ -32,12 +60,14 @@ nelmio_api_doc:
               type: string
     security:
       - Bearer: [ ]
+      - ApiKeyAuth: [ ]
     paths:
       /api/login_check:
         post:
           tags:
             - Token
           operationId: postCredentialsItem
+          security: [ ]
           summary: Get JWT token to login.
           requestBody:
             description: Create new JWT Token
